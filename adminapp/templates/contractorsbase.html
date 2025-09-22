@@ -1,0 +1,274 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Contractor Dashboard</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="{% static 'img/favicon.ico' %}" type="image/x-icon">
+
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{% static 'admin/assets/fonts/tabler-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'admin/assets/fonts/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'admin/assets/fonts/fontawesome.css' %}">
+  <link rel="stylesheet" href="{% static 'admin/assets/fonts/material.css' %}">
+  <link rel="stylesheet" href="{% static 'admin/assets/css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'admin/assets/css/style-preset.css' %}">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body data-pc-preset="preset-1" data-pc-direction="ltr" data-pc-theme="light">
+
+  <!-- Loader -->
+  <div class="loader-bg">
+    <div class="loader-track">
+      <div class="loader-fill"></div>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <nav class="pc-sidebar">
+    <div class="navbar-wrapper">
+      <div class="m-header">
+        <a href="{% url 'contractorsdash' %}" class="b-brand text-primary d-flex align-items-center">
+          <img src="{% static 'img/smartbuild_Logo_dark.png' %}" alt="SmartBuildHub Logo" height="40" class="me-2">
+          <span class="fw-bold">Contractor</span>
+        </a>
+      </div>
+      <div class="navbar-content">
+        <ul class="pc-navbar">
+          <li class="pc-item">
+            <a href="{% url 'contractorsdash' %}" class="pc-link">
+              <span class="pc-micon"><i class="fa-solid fa-gauge-high"></i></span>
+              <span class="pc-mtext">Dashboard</span>
+            </a>
+          </li>
+
+
+
+
+
+
+
+
+
+          <!--  -->
+          <li class="pc-item pc-hasmenu">
+            <a href="javascript:void(0)" class="pc-link">
+              <span class="pc-micon"><i class="fa-solid fa-folder-open"></i></span>
+              <span class="pc-mtext">Projects</span>
+              <span class="pc-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+            </a>
+            <ul class="pc-submenu">
+              {% comment %}
+              <li><a class="pc-link" href="{% url 'contract_uploaded_projects' %}"><i class="fa-solid fa-plus me-2"></i> New
+                  Project</a></li>
+              {% endcomment %}
+              <li><a class="pc-link" href="{% url 'contractor_view_projects' %}"><i class="fa-solid fa-eye me-2"></i>New
+                  Projects</a></li>
+              
+              <li><a class="pc-link" href="#"><i class="fa-solid fa-spinner me-2"></i>
+                  Running Projects</a></li>
+              <li><a class="pc-link" href="#"><i class="fa fa-exclamation-circle me-2"></i>
+                  Your Applications</a></li>
+            </ul>
+          </li>
+
+          <!--  -->
+
+
+
+          <li class="pc-item">
+            <a href="{% url 'contractor_edit_profile' %}" class="pc-link">
+              <span class="pc-micon"><i class="ti ti-pencil"></i></span>
+              <span class="pc-mtext">Edit Profile</span>
+            </a>
+          </li>
+
+          <li class="pc-item">
+            <a href="{% url 'view_contractor_profile' %}" class="pc-link">
+              <span class="pc-micon"><i class="ti ti-user"></i></span>
+              <span class="pc-mtext">View Profile</span>
+            </a>
+          </li>
+
+          <li class="pc-caption">Actions</li>
+          <li class="pc-item">
+            <a href="{% url 'changecontractorpass' %}" class="pc-link">
+              <span class="pc-micon"><i class="ti ti-lock"></i></span>
+              <span class="pc-mtext">Change Password</span>
+            </a>
+          </li>
+
+          <li class="pc-item">
+            <a href="{% url 'contractor_logout' %}" class="pc-link">
+              <span class="pc-micon"><i class="ti ti-power"></i></span>
+              <span class="pc-mtext">Logout</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="pc-header">
+    <div class="header-wrapper">
+      <div class="me-auto pc-mob-drp">
+        <ul class="list-unstyled">
+          <li class="pc-h-item pc-sidebar-collapse">
+            <a href="#" class="pc-head-link ms-0" id="sidebar-hide">
+              <i class="ti ti-menu-2"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="ms-auto">
+        <ul class="list-unstyled">
+          <li class="dropdown pc-h-item header-user-profile">
+            <a class="pc-head-link dropdown-toggle arrow-none me-0 d-flex align-items-center" href="#" role="button"
+              data-bs-toggle="dropdown">
+              {% if contractor and contractor.profile_pic %}
+              <img src="{{ contractor.profile_pic.url }}" class="user-avtar rounded-circle"
+                style="width: 35px; height: 35px; object-fit: cover;" data-bs-toggle="modal"
+                data-bs-target="#contractorProfileModal">
+              {% elif contractor %}
+              <div
+                class="user-avtar rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+                style="width: 35px; height: 35px; font-weight: bold; cursor: pointer;" data-bs-toggle="modal"
+                data-bs-target="#contractorProfileModal">
+                {{ contractor.user.first_name|default:contractor.user.username|first|upper }}
+              </div>
+              {% endif %}
+              {% if contractor %}
+              <span class="ms-2 fw-semibold">{{ contractor.user.get_full_name|default:contractor.user.username }}</span>
+              {% endif %}
+            </a>
+
+            <!-- Dropdown -->
+            <div class="dropdown-menu dropdown-user-profile dropdown-menu-end pc-h-dropdown">
+              {% if contractor %}
+              <div class="dropdown-header">
+                <div class="d-flex mb-1 align-items-center">
+                  <div class="flex-shrink-0">
+                    {% if contractor.profile_pic %}
+                    <img src="{{ contractor.profile_pic.url }}" class="user-avtar wid-35 rounded-circle"
+                      style="object-fit: cover;" data-bs-toggle="modal" data-bs-target="#contractorProfileModal">
+                    {% else %}
+                    <div
+                      class="user-avtar wid-35 rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+                      style="height: 35px; font-weight: bold;" data-bs-toggle="modal"
+                      data-bs-target="#contractorProfileModal">
+                      {{ contractor.user.first_name|default:contractor.user.username|first|upper }}
+                    </div>
+                    {% endif %}
+                  </div>
+                  <div class="flex-grow-1 ms-3">
+                    <h6 class="mb-1">{{ contractor.user.get_full_name }}</h6>
+                    <span class="text-muted small">{{ contractor.user.email }}</span>
+                  </div>
+                </div>
+              </div>
+              {% endif %}
+
+              <div class="dropdown-divider"></div>
+              <a href="{% url 'changecontractorpass' %}" class="dropdown-item"><i class="ti ti-lock"></i> <span>Change
+                  Password</span></a>
+              <a href="{% url 'contractor_logout' %}" class="dropdown-item"><i class="ti ti-power"></i>
+                <span>Logout</span></a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="pc-container">
+    <div class="pc-content">
+      {% block contractor %}{% endblock %}
+    </div>
+  </div>
+
+  <!-- Modal for Full Profile Image -->
+  <div class="modal fade" id="contractorProfileModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center p-3 position-relative">
+        <button type="button" class="btn-close position-absolute top-0 end-0 m-2" data-bs-dismiss="modal"
+          aria-label="Close"></button>
+
+        {% if contractor and contractor.profile_pic %}
+        <img src="{{ contractor.profile_pic.url }}" class="img-fluid rounded shadow"
+          style="max-height: 400px; object-fit: contain;" alt="Full Profile Image">
+        {% elif contractor %}
+        <div
+          class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto shadow"
+          style="width: 150px; height: 150px; font-size: 50px; font-weight: bold;">
+          {{ contractor.user.first_name|default:contractor.user.username|first|upper }}
+        </div>
+        {% endif %}
+
+        {% if contractor %}
+        <h5 class="mt-3 mb-0 fw-semibold">{{ contractor.user.get_full_name }}</h5>
+        <p class="text-muted small">{{ contractor.user.email }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="pc-footer">
+    <div class="footer-wrapper container-fluid">
+      <div class="row">
+        <div class="col-sm my-1">
+          <p class="m-0">SmartBuild Hub &copy; made by Deepanshu ❤️</p>
+        </div>
+        <div class="col-auto my-1">
+          <ul class="list-inline footer-link mb-0">
+            <li class="list-inline-item"><a href="#"><i class="fa-solid fa-house"></i></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="{% static 'admin/assets/js/plugins/popper.min.js' %}"></script>
+  <script src="{% static 'admin/assets/js/plugins/bootstrap.min.js' %}"></script>
+  <script src="{% static 'admin/assets/js/plugins/simplebar.min.js' %}"></script>
+  <script src="{% static 'admin/assets/js/plugins/feather.min.js' %}"></script>
+  <script src="{% static 'admin/assets/js/pcoded.js' %}"></script>
+  <script src="{% static 'admin/assets/js/plugins/sweetalert2.all.min.js' %}"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init();</script>
+
+  {% if messages %}
+  {% for message in messages %}
+  <script>
+    const Toast = Swal.mixin({
+      toast: true,
+      position: 'top-end',
+      showConfirmButton: false,
+      timer: 3000,
+      timerProgressBar: true,
+      didOpen: (toast) => {
+        toast.addEventListener('mouseenter', Swal.stopTimer);
+        toast.addEventListener('mouseleave', Swal.resumeTimer);
+      }
+    });
+    Toast.fire({
+      icon: '{{ message.tags }}',
+      title: '{{ message }}'
+    });
+  </script>
+  {% endfor %}
+  {% endif %}
+</body>
+
+</html>

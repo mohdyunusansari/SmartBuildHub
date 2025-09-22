@@ -1,0 +1,29 @@
+<!-- contractors/contracts_uploaded.html -->
+
+{% extends 'contractorsbase.html' %}
+{% load static %}
+
+{% block contractor %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Contracts Uploaded</h2>
+
+  {% if assigned_projects %}
+    <div class="row">
+      {% for assigned in assigned_projects %}
+        <div class="col-md-6 mb-4">
+          <div class="card p-3 shadow">
+            <h5>Project Name: {{ assigned.project.name }}</h5>
+            <p><strong>Homeowner:</strong> {{ assigned.project.homeowner.first_name }} {{ assigned.project.homeowner.last_name }}</p>
+            <p><strong>Email:</strong> {{ assigned.project.homeowner.email }}</p>
+            <p><strong>Address:</strong> {{ assigned.project.homeowner.address }}</p>
+            <p><strong>Budget:</strong> ₹{{ assigned.project.budget }}</p>
+            <a href="{% url 'view_project_details_contractor' assigned.project.id %}" class="btn btn-primary">View Project</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-center">No contracts uploaded yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

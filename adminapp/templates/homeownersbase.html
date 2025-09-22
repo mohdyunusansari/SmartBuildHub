@@ -1,0 +1,278 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Homeowner Dashboard</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="" type="image/x-icon">
+
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{% static 'admin/assets/fonts/tabler-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'admin/assets/fonts/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'admin/assets/fonts/fontawesome.css' %}">
+  <link rel="stylesheet" href="{% static 'admin/assets/fonts/material.css' %}">
+  <link rel="stylesheet" href="{% static 'admin/assets/css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'admin/assets/css/style-preset.css' %}">
+
+  <!-- AOS Animation CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+  {% block extra_css %}{% endblock %}
+
+  <style>
+    .pc-navbar .pc-link:hover,
+    .pc-navbar .pc-link:focus {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #188fff;
+    }
+
+    .pc-submenu .pc-link:hover,
+    .pc-submenu .pc-link:focus {
+      background-color: rgba(255, 255, 255, 0.1) !important;
+      color: #188fff;
+      padding-left: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .pc-link {
+      transition: all 0.3s ease-in-out;
+    }
+  </style>
+</head>
+
+<body data-pc-preset="preset-1" data-pc-direction="ltr" data-pc-theme="light">
+
+  <!-- Loader -->
+  <div class="loader-bg">
+    <div class="loader-track">
+      <div class="loader-fill"></div>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <nav class="pc-sidebar">
+    <div class="navbar-wrapper">
+      <div class="m-header">
+        <a href="#" class="b-brand text-primary d-flex align-items-center">
+          <img src="{% static 'img/smartbuild_Logo_dark.png' %}" alt="SmartBuildHub Logo" height="40" class="me-2">
+          <span class="fw-bold">HomeOwner</span>
+        </a>
+      </div>
+      <div class="navbar-content">
+        <ul class="pc-navbar">
+          <li class="pc-item">
+            <a href="{% url 'homeownersdash' %}" class="pc-link">
+              <span class="pc-micon"><i class="fa-solid fa-gauge-high"></i></span>
+              <span class="pc-mtext">Dashboard</span>
+            </a>
+          </li>
+
+          <li class="pc-caption">Manage</li>
+          <li class="pc-item">
+            <a href="{% url 'homeowner_edit_profile' %}" class="pc-link">
+              <span class="pc-micon"><i class="ti ti-pencil"></i></span>
+              <span class="pc-mtext">Edit Profile</span>
+            </a>
+          </li>
+          <li class="pc-item">
+            <a href="{% url 'view_home_profile' %}" class="pc-link">
+              <span class="pc-micon"><i class="ti ti-user"></i></span>
+              <span class="pc-mtext">View Profile</span>
+            </a>
+          </li>
+
+          <li class="pc-item pc-hasmenu">
+            <a href="javascript:void(0)" class="pc-link">
+              <span class="pc-micon"><i class="fa-solid fa-folder-open"></i></span>
+              <span class="pc-mtext">Projects</span>
+              <span class="pc-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+            </a>
+            <ul class="pc-submenu">
+              <li><a class="pc-link" href="{% url 'add_projects' %}"><i class="fa-solid fa-plus me-2"></i> Add
+                  Project</a></li>
+              <li><a class="pc-link" href="{% url 'homeowner_projects' %}"><i class="fa-solid fa-eye me-2"></i> View
+                  Projects</a></li>
+              <li><a class="pc-link" href="{% url 'running_projects' %}"><i class="fa-solid fa-spinner me-2"></i>
+                  Running Projects</a></li>
+              <li><a class="pc-link" href="{% url 'pending_approvals' %}"><i class="fa fa-exclamation-circle me-2"></i>
+                  Pending Approvals</a></li>
+            </ul>
+          </li>
+
+          <li class="pc-item">
+            <a href="{% url 'completed_projects' %}" class="pc-link">
+              <span class="pc-micon"><i class="ti ti-star"></i></span>
+              <span class="pc-mtext">Completed Projects</span>
+            </a>
+          </li>
+
+          <li class="pc-caption">Actions</li>
+          <li class="pc-item">
+            <a href="{% url 'changehomepass' %}" class="pc-link">
+              <span class="pc-micon"><i class="ti ti-lock"></i></span>
+              <span class="pc-mtext">Change Password</span>
+            </a>
+          </li>
+          <li class="pc-item">
+            <a href="{% url 'home_owners_log' %}" class="pc-link">
+              <span class="pc-micon"><i class="ti ti-power"></i></span>
+              <span class="pc-mtext">Logout</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+<!-- Header -->
+<header class="pc-header">
+  <div class="header-wrapper">
+    <div class="me-auto pc-mob-drp">
+      <ul class="list-unstyled">
+        <li class="pc-h-item pc-sidebar-collapse">
+          <a href="#" class="pc-head-link ms-0" id="sidebar-hide">
+            <i class="ti ti-menu-2"></i>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="ms-auto">
+      <ul class="list-unstyled">
+        <li class="dropdown pc-h-item header-user-profile">
+          <a class="pc-head-link dropdown-toggle arrow-none me-0 d-flex align-items-center" href="#" data-bs-toggle="dropdown">
+            {% if homeowner.profile_pic %}
+              <img src="{{ homeowner.profile_pic.url }}" alt="user-image" class="user-avtar rounded-circle"
+                style="width: 35px; height: 35px; object-fit: cover; cursor: pointer;">
+            {% else %}
+              <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center"
+                style="width: 35px; height: 35px; font-size: 16px; font-weight: bold;">
+                {{ homeowner.user.get_full_name|default:homeowner.user.username|first|upper }}
+              </div>
+            {% endif %}
+            <span class="ms-2 fw-semibold">{{ homeowner.user.get_full_name|default:homeowner.user.username }}</span>
+          </a>
+
+          <div class="dropdown-menu dropdown-user-profile dropdown-menu-end pc-h-dropdown">
+            <div class="dropdown-header">
+              <div class="d-flex mb-1 align-items-center">
+                <div class="flex-shrink-0">
+                  {% if homeowner.profile_pic %}
+                    <img src="{{ homeowner.profile_pic.url }}" class="user-avtar wid-35 rounded-circle"
+                      style="object-fit: cover; cursor: pointer;" data-bs-toggle="modal" data-bs-target="#profilePicModal">
+                  {% else %}
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center"
+                      style="width: 35px; height: 35px; font-size: 14px; font-weight: bold; cursor: pointer;"
+                      data-bs-toggle="modal" data-bs-target="#profilePicModal">
+                      {{ homeowner.user.get_full_name|default:homeowner.user.username|first|upper }}
+                    </div>
+                  {% endif %}
+                </div>
+                <div class="flex-grow-1 ms-3">
+                  <h6 class="mb-1">{{ homeowner.user.get_full_name }}</h6>
+                  <span class="text-muted small">{{ homeowner.user.email }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dropdown-divider"></div>
+            <a href="{% url 'changehomepass' %}" class="dropdown-item"><i class="ti ti-lock"></i> <span>Change Password</span></a>
+            <a href="{% url 'home_owners_log' %}" class="dropdown-item"><i class="ti ti-power"></i> <span>Logout</span></a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+
+ <!-- Modal for full image view -->
+<div class="modal fade" id="profilePicModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-center p-4 position-relative">
+      <button type="button" class="btn-close position-absolute top-0 end-0 m-2" data-bs-dismiss="modal" aria-label="Close"></button>
+
+      {% if homeowner.profile_pic %}
+        <img src="{{ homeowner.profile_pic.url }}" class="img-fluid rounded shadow"
+          style="max-height: 400px; object-fit: contain;" alt="Full Profile Image">
+      {% else %}
+        <div class="d-flex justify-content-center align-items-center bg-primary text-white rounded-circle mx-auto"
+          style="width: 150px; height: 150px; font-size: 72px; font-weight: bold;">
+          {{ homeowner.user.get_full_name|default:homeowner.user.username|first|upper }}
+        </div>
+      {% endif %}
+
+      <h5 class="mt-3 mb-0 fw-semibold">{{ homeowner.user.get_full_name }}</h5>
+      <p class="text-muted small">{{ homeowner.user.email }}</p>
+    </div>
+  </div>
+</div>
+
+
+
+
+  <!-- Main Content -->
+  <div class="pc-container">
+    <div class="pc-content">
+      {% block homeowner %}{% endblock %}
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="pc-footer">
+    <div class="footer-wrapper container-fluid">
+      <div class="row">
+        <div class="col-sm my-1">
+          <p class="m-0">SmartBuild Hub &copy; made by Deepanshu ❤️</p>
+        </div>
+        <div class="col-auto my-1">
+          <ul class="list-inline footer-link mb-0">
+            <li class="list-inline-item"><a href="#"><i class="fa-solid fa-house"></i></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="{% static 'admin/assets/js/plugins/popper.min.js' %}"></script>
+  <script src="{% static 'admin/assets/js/plugins/bootstrap.min.js' %}"></script>
+  <script src="{% static 'admin/assets/js/plugins/simplebar.min.js' %}"></script>
+  <script src="{% static 'admin/assets/js/plugins/feather.min.js' %}"></script>
+  <script src="{% static 'admin/assets/js/pcoded.js' %}"></script>
+  <script src="{% static 'admin/assets/js/plugins/sweetalert2.all.min.js' %}"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init();</script>
+
+  {% block extra_js %}{% endblock %}
+
+  {% if messages %}
+  {% for message in messages %}
+  <script>
+    const Toast = Swal.mixin({
+      toast: true,
+      position: 'top-end',
+      showConfirmButton: false,
+      timer: 3000,
+      timerProgressBar: true,
+      didOpen: (toast) => {
+        toast.addEventListener('mouseenter', Swal.stopTimer);
+        toast.addEventListener('mouseleave', Swal.resumeTimer);
+      }
+    });
+    Toast.fire({
+      icon: '{{ message.tags }}',
+      title: '{{ message }}'
+    });
+  </script>
+  {% endfor %}
+  {% endif %}
+</body>
+
+</html>

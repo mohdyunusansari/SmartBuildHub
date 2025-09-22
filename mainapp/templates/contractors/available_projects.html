@@ -1,0 +1,31 @@
+{% extends 'contractorsbase.html' %}
+{% load static %}
+
+{% block title %}Available Projects - SmartBuild Hub{% endblock %}
+
+{% block contractor %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Available Homeowner Projects</h2>
+  
+  {% if projects %}
+    <div class="row">
+      {% for project in projects %}
+        <div class="col-md-6 mb-4">
+          <div class="card shadow p-3 h-100">
+            <h4 class="card-title">{{ project.title }}</h4>
+            <p><strong>Location:</strong> {{ project.location }}</p>
+            <p><strong>Budget:</strong> ₹{{ project.budget }}</p>
+            <p><strong>Deadline:</strong> {{ project.deadline }}</p>
+            
+            <a href="{% url 'contractor_project_detail' project.id %}" class="btn btn-primary mt-auto">
+              View Details
+            </a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-center">No projects available right now.</p>
+  {% endif %}
+</div>
+{% endblock %}

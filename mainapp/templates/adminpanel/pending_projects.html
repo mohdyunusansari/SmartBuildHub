@@ -1,0 +1,173 @@
+{% extends 'adminbase.html' %}
+{% load static %}
+
+{% block title %}Pending Projects - SmartBuild Hub{% endblock %}
+
+{% block admin %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<style>
+  body {
+    background: #f6f9fc;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .dashboard-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #1a202c;
+  }
+
+  .table-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0;
+  }
+
+  thead {
+    background-color: #edf2f7;
+  }
+
+  th, td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+  }
+
+  th {
+    font-weight: bold;
+    color: #2d3748;
+  }
+
+  td {
+    color: #4a5568;
+  }
+
+  .btn-approve {
+    background-color: #38a169;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+
+  .btn-reject {
+    background-color: #e53e3e;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+
+  .btn-approve:hover {
+    background-color: #2f855a;
+  }
+
+  .btn-reject:hover {
+    background-color: #c53030;
+  }
+
+  .status-badge {
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+
+  .pending {
+    background-color: #f6ad55;
+    color: white;
+  }
+
+  .ongoing {
+    background-color: #4299e1;
+    color: white;
+  }
+
+  .completed {
+    background-color: #38a169;
+    color: white;
+  }
+
+  .rejected {
+    background-color: #e53e3e;
+    color: white;
+  }
+
+  .btn-view {
+    background-color: #4a5568;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+
+  .btn-view:hover {
+    background-color: #2d3748;
+  }
+</style>
+
+<div class="container-fluid py-4">
+  <h2 class="dashboard-title">Pending Project Approvals</h2>
+  <p class="text-muted mb-4">Approve or reject projects submitted by homeowners.</p>
+
+  <div class="table-box">
+    {% if projects %}
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Project Name</th>
+            <th>Homeowner</th>
+            <th>Phone</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in projects %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.owner.get_full_name }}</td>
+            <td>{{ p.owner.homeowner.phone }}</td>
+            <td>
+              <span class="status-badge {{ p.status|lower }}">
+                {{ p.status|upper }}
+              </span>
+            </td>
+            <td>
+              <a href="{% url 'view_project_details' p.id %}" class="btn-view me-2">View</a>
+              {% if p.is_verified == 'no' %}
+                <a href="{% url 'approve_project' p.id %}" class="btn-approve">Approve</a>
+                <a href="{% url 'reject_project' p.id %}" class="btn-reject ms-2">Reject</a>
+              {% elif p.is_verified == 'rejected' %}
+              <span class="badge text-bg-danger">Rejected</span>
+              {% else %}
+              <span class="badge text-bg-success">Verified</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="text-muted">No projects found.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

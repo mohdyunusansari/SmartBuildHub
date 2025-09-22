@@ -1,0 +1,241 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Services - SmartBuildHub{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="{% static 'css/services.css' %}">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+
+<section class="services-hero">
+  <div class="container text-center">
+    <span class="services-badge" data-aos="fade-up" data-aos-delay="100">PROFESSIONAL CONSTRUCTION SERVICES</span>
+    <h1 class="services-heading text-white" data-aos="fade-up" data-aos-delay="200">
+      Building <span class="highlight">Excellence</span>,<br>Crafting <span class="highlight">Dreams</span>
+    </h1>
+    <p class="services-description text-white" data-aos="fade-up" data-aos-delay="300">
+      We offer comprehensive construction solutions tailored to your unique needs, delivered with exceptional craftsmanship and attention to every detail.
+    </p>
+
+    <div class="services-buttons" data-aos="fade-up" data-aos-delay="400">
+      <a href="#" class="btn btn-explore">Explore Services</a>
+      <a href="#" class="btn btn-quote">Request a Quote</a>
+    </div>
+  </div>
+</section>
+
+<section class="services-section text-white text-center">
+  <div class="container">
+        <p class="text-center" style="color: red;">—OUR SERVICES—</p>
+    <h2 class="mb-3 fw-bold text-danger" data-aos="fade-up">Comprehensive Construction Solutions</h2>
+    <p class="mb-5" data-aos="fade-up" data-aos-delay="100">
+      We offer a wide range of construction services tailored to meet the unique needs of each project, <br> delivered with exceptional craftsmanship and attention to detail.
+    </p>
+
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6" data-aos="zoom-in">
+        <div class="service-card h-100">
+          <div class="icon-box mx-auto">
+            <span class="emoji-icon">🏠</span>
+          </div>
+          <h5>Residential Construction</h5>
+          <p class="text-start">From custom homes to multi-family units, we build comfortable, energy-efficient residential spaces.</p>
+          <ul class="text-start">
+            <li>Custom Home Building</li>
+            <li>Multi-Family Housing</li>
+            <li>Energy-Efficient Design</li>
+          </ul>
+          <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="150">
+        <div class="service-card h-100">
+          <div class="icon-box mx-auto">
+            <span class="emoji-icon">🏢</span>
+          </div>
+          <h5>Commercial Buildings</h5>
+          <p class="text-start">Office spaces, retail centers, and industrial facilities built to the highest standards.</p>
+          <ul class="text-start">
+            <li>Office Complexes</li>
+            <li>Retail & Hospitality</li>
+            <li>Industrial Facilities</li>
+          </ul>
+          <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 mx-auto" data-aos="zoom-in" data-aos-delay="300">
+        <div class="service-card h-100">
+          <div class="icon-box mx-auto">
+            <span class="emoji-icon">🎨</span>
+          </div>
+          <h5>Interior Design</h5>
+          <p class="text-start">Transform your space with expert interior design that inspires and delights.</p>
+          <ul class="text-start">
+            <li>Space Planning</li>
+            <li>Custom Furnishings</li>
+            <li>Material Selection</li>
+          </ul>
+          <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mt-2">
+      <div class="col-lg-4 col-md-6" data-aos="zoom-in">
+        <div class="service-card h-100">
+          <div class="icon-box mx-auto">
+            <span class="emoji-icon">🔨</span>
+          </div>
+          <h5>Renovation & Remodeling</h5>
+          <p class="text-start">Breathe new life into existing structures with our comprehensive renovation and remodeling services.</p>
+          <ul class="text-start">
+            <li>Kitchen & Bath Remodels</li>
+            <li>Historic Renovations</li>
+            <li>Commercial Retrofits</li>
+          </ul>
+          <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+
+      <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="150">
+        <div class="service-card h-100">
+          <div class="icon-box mx-auto">
+            <span class="emoji-icon">📐</span>
+          </div>
+          <h5>Architectural Design</h5>
+          <p class="text-start">Innovative architectural solutions that balance aesthetics, functionality, and sustainability.</p>
+          <ul class="text-start">
+            <li>Concept Development</li>
+            <li>3D Visualization</li>
+            <li>Sustainable Design</li>
+          </ul>
+          <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+
+      <div class="col-lg-4 col-md-6 mx-auto" data-aos="zoom-in" data-aos-delay="300">
+        <div class="service-card h-100">
+          <div class="icon-box mx-auto">
+            <span class="emoji-icon">📋</span>
+          </div>
+          <h5>Construction Management</h5>
+          <p class="text-start">Expert oversight of your project from concept to completion, ensuring efficiency and quality at every stage.</p>
+          <ul class="text-start">
+            <li>Project Planning</li>
+            <li>Budget Management</li>
+            <li>Quality Control</li>
+          </ul>
+          <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- services.html -->
+<section class="featured-service-section">
+  <div class="container service-featured-wrapper" data-aos="fade-up">
+    <div class="service-featured-left">
+      <h5 class="text-orange" data-aos="fade-right" data-aos-delay="100">— FEATURED SERVICE</h5>
+      <h2 data-aos="fade-right" data-aos-delay="200">Sustainable Building Practices</h2>
+      <p data-aos="fade-right" data-aos-delay="300">
+        We're committed to environmentally responsible construction. Our sustainable building practices incorporate the latest green technologies and materials to minimize environmental impact while maximizing energy efficiency and occupant comfort.
+      </p>
+
+      <div class="service-feature-list">
+        <div class="service-feature-item" data-aos="fade-right" data-aos-delay="400">
+          <span class="icon"><i class="fas fa-solar-panel"></i></span>
+          <div>
+            <h6>Energy Efficiency</h6>
+            <p>Solar integration and passive design strategies</p>
+          </div>
+        </div>
+        <div class="service-feature-item" data-aos="fade-right" data-aos-delay="500">
+          <span class="icon"><i class="fas fa-tint"></i></span>
+          <div>
+            <h6>Water Conservation</h6>
+            <p>Rainwater harvesting and low-flow fixtures</p>
+          </div>
+        </div>
+        <div class="service-feature-item" data-aos="fade-right" data-aos-delay="600">
+          <span class="icon"><i class="fas fa-recycle"></i></span>
+          <div>
+            <h6>Recycled Materials</h6>
+            <p>Responsibly sourced and eco-friendly building materials</p>
+          </div>
+        </div>
+      </div>
+
+      <a href="#" class="voltage-button mt-4" data-aos="fade-right" data-aos-delay="700">Learn About Our Green Initiatives</a>
+    </div>
+
+    <div class="service-featured-right" data-aos="fade-up" data-aos-delay="500">
+      <img src="{% static 'img/projects/Sustainable-Community-Center.jpg' %}" alt="Sustainable Building">
+      <div class="badge-award" data-aos="zoom-in" data-aos-delay="600">
+        <i class="fas fa-award"></i> Award Winning
+      </div>
+      <div class="badge-leed" data-aos="zoom-in" data-aos-delay="700">
+        <i class="fas fa-certificate"></i> LEED Certified
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="process-section" >
+  <div class="container">
+    <h5 class="text-orange text-center">— OUR PROCESS</h5>
+    <h2 class="text-center mb-5">How We Bring Your Vision to Life</h2>
+    <div class="process-cards">
+      <div class="process-card" data-aos="fade-up" data-aos-delay="100">
+        <span class="process-number">1</span>
+        <div class="icon"><i class="fas fa-mug-hot"></i></div>
+        <h5>Consultation</h5>
+        <p>We discuss your vision, requirements, and expectations to establish project scope.</p>
+      </div>
+      <div class="process-card" data-aos="fade-up" data-aos-delay="200">
+        <span class="process-number">2</span>
+        <div class="icon"><i class="fas fa-pencil-ruler"></i></div>
+        <h5>Design & Planning</h5>
+        <p>Our architects and designers create detailed plans based on your requirements.</p>
+      </div>
+      <div class="process-card" data-aos="fade-up" data-aos-delay="300">
+        <span class="process-number">3</span>
+        <div class="icon"><i class="fas fa-tools"></i></div>
+        <h5>Construction</h5>
+        <p>Our skilled teams execute the project with precision and quality craftsmanship.</p>
+      </div>
+      <div class="process-card" data-aos="fade-up" data-aos-delay="400">
+        <span class="process-number">4</span>
+        <div class="icon"><i class="fas fa-check-circle"></i></div>
+        <h5>Completion</h5>
+        <p>Final inspections ensure everything meets our high standards before handover.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000,
+    once: true
+  });
+</script>
+{% endblock %}

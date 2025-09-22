@@ -1,0 +1,79 @@
+.help-container {
+  display: flex;
+  background-color: #f4f4f4;
+  min-height: 100vh;
+  padding: 30px 15px;
+}
+
+/* Left Sidebar */
+.help-sidebar {
+  width: 260px;
+  background-color: #0b7d7c;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  height: 85vh;
+  position: sticky;
+  top: 20px;
+  overflow-y: auto;
+}
+
+.help-sidebar h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 20px;
+}
+
+.help-sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.help-sidebar ul li {
+  margin: 15px 0;
+}
+
+.help-sidebar ul li a {
+  color: white;
+  text-decoration: none;
+  padding: 10px;
+  display: block;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.help-sidebar ul li a:hover {
+  background-color: #b25501;
+}
+
+/* Right Content */
+.help-content {
+  flex: 1;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  margin-left: 20px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+.help-content h1 {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+  color: #0b7d7c;
+  text-align: center;
+}
+
+.help-section {
+  margin-top: 40px;
+}
+
+.help-section h2 {
+  color: #b25501;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.help-section p {
+  color: #333;
+  font-size: 16px;
+}

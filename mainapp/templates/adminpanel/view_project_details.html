@@ -1,0 +1,68 @@
+{% extends 'adminbase.html' %}
+{% load static %}
+
+{% block title %}Project Details - SmartBuild Hub{% endblock %}
+
+{% block admin %}
+<div class="container py-4">
+  <h2 class="mb-4">Project Details</h2>
+
+  <div class="card shadow p-4">
+    <h4 class="mb-3 text-primary">{{ project.name }}</h4>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <p><strong>Submitted By:</strong> {{ project.owner.get_full_name }}</p>
+        <p><strong>Email:</strong> {{ project.owner.email }}</p>
+        <p><strong>Status:</strong> 
+          <span class="badge 
+            {% if project.status == 'pending' %} bg-warning 
+            {% elif project.status == 'ongoing' %} bg-info 
+            {% elif project.status == 'completed' %} bg-success 
+            {% endif %}">
+            {{ project.status|title }}
+          </span>
+        </p>
+        <p><strong>Project Type:</strong> {{ project.get_project_type_display }}</p>
+        <p><strong>Location:</strong> {{ project.location }}</p>
+        <p><strong>Plot Size:</strong> {{ project.plot_size }}</p>
+        <p><strong>House Type:</strong> {{ project.house_type }}</p>
+        <p><strong>Floors:</strong> {{ project.floors }}</p>
+        <p><strong>Basement:</strong> {{ project.get_basement_display }}</p>
+        <p><strong>Parking:</strong> {{ project.get_parking_display }}</p>
+        <p><strong>Bedrooms:</strong> {{ project.bedrooms }}</p>
+        <p><strong>Bathrooms:</strong> {{ project.bathrooms }}</p>
+        <p><strong>Kitchen on Each Floor:</strong> {{ project.get_kitchen_each_floor_display }}</p>
+        <p><strong>Additional Rooms:</strong> {{ project.additional_rooms }}</p>
+        <p><strong>Outdoor Areas:</strong> {{ project.outdoor_areas }}</p>
+        <p><strong>Material Preference:</strong> {{ project.material }}</p>
+        <p><strong>Style:</strong> {{ project.style }}</p>
+        <p><strong>Solar Panel:</strong> {{ project.solar_panel|yesno:"Yes,No" }}</p>
+        <p><strong>Rainwater Harvesting:</strong> {{ project.rainwater_harvesting|yesno:"Yes,No" }}</p>
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <p><strong>Project Description:</strong><br>{{ project.project_description }}</p>
+        <p><strong>Special Requirements:</strong><br>{{ project.special_requirements }}</p>
+        <p><strong>Reference Link:</strong> 
+          {% if project.reference_link %}
+            <a href="{{ project.reference_link }}" target="_blank">{{ project.reference_link }}</a>
+          {% else %}
+            Not Provided
+          {% endif %}
+        </p>
+        <p><strong>Start Date:</strong> {{ project.start_date }}</p>
+        <p><strong>End Date:</strong> {{ project.end_date }}</p>
+        <p><strong>Duration (Days):</strong> {{ project.duration }}</p>
+        <p><strong>Estimated Budget:</strong> ₹ {{ project.budget }}</p>
+        
+        {% if project.contract_file %}
+        <p><strong>Contract File:</strong> <a href="{{ project.contract_file.url }}" download>Download</a></p>
+        {% endif %}
+      </div>
+    </div>
+
+    <a href="{% url 'pending_projects' %}" class="btn btn-outline-primary mt-3">← Back to Project List</a>
+  </div>
+</div>
+{% endblock %}

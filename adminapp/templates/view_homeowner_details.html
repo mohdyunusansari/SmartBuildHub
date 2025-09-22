@@ -1,0 +1,57 @@
+{% extends 'adminbase.html' %}
+{% load static %}
+
+{% block title %}Home Owner Details{% endblock %}
+
+{% block admin %}
+<div class="container py-4">
+  <div class="card shadow p-4">
+    <div class="row align-items-center">
+
+      <!-- Profile Picture Section -->
+      <div class="col-md-4 text-center mb-3 mb-md-0">
+        {% if homeowner.profile_pic and homeowner.profile_pic.name %}
+          <img src="{{ homeowner.profile_pic.url }}"
+               alt="Profile Picture"
+               class="img-fluid rounded-circle shadow"
+               style="width: 180px; height: 180px; object-fit: cover;">
+        {% else %}
+          <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center shadow"
+               style="width: 180px; height: 180px; font-size: 64px; font-weight: bold; text-transform: uppercase;">
+            {% if homeowner.user.first_name %}
+              {{ homeowner.user.first_name|slice:":1"|upper }}
+            {% else %}
+              {{ homeowner.user.username|slice:":1"|upper }}
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Homeowner Info Section -->
+      <div class="col-md-8">
+        <h3 class="mb-3">
+          {% if homeowner.user.first_name or homeowner.user.last_name %}
+            {{ homeowner.user.first_name }} {{ homeowner.user.last_name }}
+          {% else %}
+            {{ homeowner.user.username }}
+          {% endif %}
+        </h3>
+
+        <p><strong>Email:</strong> {{ homeowner.user.email }}</p>
+        <p><strong>Phone:</strong> {{ homeowner.phone }}</p>
+        <p><strong>Address:</strong> {{ homeowner.address }}</p>
+        <p><strong>Join Date:</strong> {{ homeowner.user.date_joined|date:"F j, Y" }}</p>
+        <p><strong>Status:</strong>
+          {% if homeowner.is_blocked %}
+            <span class="badge bg-secondary">Blocked</span>
+          {% else %}
+            <span class="badge bg-success">Active</span>
+          {% endif %}
+        </p>
+
+        <a href="{% url 'manage_homeowners' %}" class="btn btn-outline-primary mt-3">← Back to Homeowner List</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

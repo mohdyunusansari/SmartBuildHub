@@ -1,0 +1,185 @@
+{% extends 'contractorsbase.html' %}
+{% load static %}
+
+{% block title %}My Projects - Contractor | SmartBuild Hub{% endblock %}
+
+{% block contractor %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4">My Assigned Projects</h2>
+
+  {% if projects %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Project Name</th>
+        <th>Homeowner</th>
+        <th>Phone</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in projects %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.owner.get_full_name }}</td>
+        <td>{{ p.owner.homeowner.phone }}</td>
+        <td>
+          <span class="status-badge {{ p.status|lower }}">
+            {{ p.status|upper }}
+          </span>
+        </td>
+        <td>
+          <!-- View Button -->
+          <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#projectModal{{ forloop.counter }}">
+            View
+          </button>
+          <a href="" class="btn btn-primary">Apply</a>
+        </td>
+      </tr>
+
+      <!-- Modal for each project -->
+      <div class="modal fade" id="projectModal{{ forloop.counter }}" tabindex="-1"
+        aria-labelledby="modalLabel{{ forloop.counter }}" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+          <div class="modal-content shadow-lg rounded-3 border-0">
+
+            <!-- Header -->
+            <div class="modal-header bg-gradient text-white"
+              style="background: linear-gradient(135deg, #ff4d4d, #b30000);">
+              <h5 class="modal-title fw-bold" id="modalLabel{{ forloop.counter }}">
+                <i class="bi bi-building me-2"></i>{{ p.project_name }} - Full Details
+              </h5>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                aria-label="Close"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body p-4">
+              <dl class="row">
+
+                <!-- Owner Info -->
+                <dt class="col-sm-4 fw-bold text-muted">Owner</dt>
+                <dd class="col-sm-8">{{ p.owner.get_full_name }} ({{ p.owner.homeowner.phone }})</dd>
+
+                <!-- Project Overview -->
+                <dt class="col-sm-4 fw-bold text-muted">Project Type</dt>
+                <dd class="col-sm-8">{{ p.get_project_type_display }}</dd>
+
+                <dt class="col-sm-4 fw-bold text-muted">Short Description</dt>
+                <dd class="col-sm-8">{{ p.project_description }}</dd>
+
+                <dt class="col-sm-4 fw-bold text-muted">Duration</dt>
+                <dd class="col-sm-8"><span class="badge bg-primary">{{ p.duration }} days</span></dd>
+
+                <dt class="col-sm-4 fw-bold text-muted">Location</dt>
+                <dd class="col-sm-8">{{ p.location }}</dd>
+
+                <!-- Plot & Building -->
+                <dt class="col-sm-4 fw-bold text-muted">Plot Size</dt>
+                <dd class="col-sm-8">{{ p.plot_size }}</dd>
+
+                <dt class="col-sm-4 fw-bold text-muted">House Type</dt>
+                <dd class="col-sm-8">{{ p.get_house_type_display }}</dd>
+
+                <dt class="col-sm-4 fw-bold text-muted">Floors</dt>
+                <dd class="col-sm-8">{{ p.floors }}</dd>
+
+                <dt class="col-sm-4 fw-bold text-muted">Basement</dt>
+                <dd class="col-sm-8">{{ p.basement|yesno:"Yes,No" }}</dd>
+
+                <dt class="col-sm-4 fw-bold text-muted">Parking</dt>
+                <dd class="col-sm-8">{{ p.parking|yesno:"Yes,No" }}</dd>
+
+                <!-- Room & Facilities -->
+                <dt class="col-sm-4 fw-bold text-muted">Bedrooms</dt>
+                <dd class="col-sm-8">{{ p.bedrooms }}</dd>
+
+                <dt class="col-sm-4 fw-bold text-muted">Bathrooms</dt>
+                <dd class="col-sm-8">{{ p.bathrooms }}</dd>
+
+                <dt class="col-sm-4 fw-bold text-muted">Kitchen Each Floor</dt>
+                <dd class="col-sm-8">{{ p.kitchen_each_floor|yesno:"Yes,No" }}</dd>
+
+                <dt class="col-sm-4 fw-bold text-muted">Additional Rooms</dt>
+                <dd class="col-sm-8">
+                  {% if p.additional_rooms %}
+                  {{ p.additional_rooms }}
+                  {% else %}
+                  <span class="text-muted">None</span>
+                  {% endif %}
+                </dd>
+
+
+                <!-- Outdoor -->
+                <dt class="col-sm-4 fw-bold text-muted">Outdoor Areas</dt>
+                <dd class="col-sm-8">
+                  {% if p.outdoor_areas.all %}
+                  {{ p.outdoor_areas.all|join:", " }}
+                  {% else %}
+                  <span class="text-muted">None</span>
+                  {% endif %}
+                </dd>
+
+
+                <!-- Material & Style -->
+                <dt class="col-sm-4 fw-bold text-muted">Material</dt>
+                <dd class="col-sm-8">{{ p.material }}</dd>
+
+                <dt class="col-sm-4 fw-bold text-muted">Style</dt>
+                <dd class="col-sm-8">{{ p.style }}</dd>
+
+                <dt class="col-sm-4 fw-bold text-muted">Solar Panel</dt>
+                <dd class="col-sm-8">{{ p.solar_panel|yesno:"Yes,No" }}</dd>
+
+                <dt class="col-sm-4 fw-bold text-muted">Rainwater Harvesting</dt>
+                <dd class="col-sm-8">{{ p.rainwater_harvesting|yesno:"Yes,No" }}</dd>
+
+                <!-- Other Details -->
+                <dt class="col-sm-4 fw-bold text-muted">Start Date</dt>
+                <dd class="col-sm-8">{{ p.start_date }}</dd>
+
+                <dt class="col-sm-4 fw-bold text-muted">End Date</dt>
+                <dd class="col-sm-8">{{ p.end_date }}</dd>
+
+                <dt class="col-sm-4 fw-bold text-muted">Reference Link</dt>
+                <dd class="col-sm-8">
+                  {% if p.reference_link %}
+                  <a href="{{ p.reference_link }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-box-arrow-up-right"></i> Open Reference
+                  </a>
+                  {% else %}
+                  <span class="text-muted">None</span>
+                  {% endif %}
+                </dd>
+
+                <dt class="col-sm-4 fw-bold text-muted">Special Requirements</dt>
+                <dd class="col-sm-8">{{ p.special_requirements }}</dd>
+
+                <!-- Budget -->
+                <dt class="col-sm-4 fw-bold text-muted">Budget</dt>
+                <dd class="col-sm-8 text-success fw-semibold">₹{{ p.budget }}</dd>
+              </dl>
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer">
+              <button type="button" class="btn btn-danger" data-bs-dismiss="modal">
+                <i class="bi bi-x-circle"></i> Close
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {% endfor %}
+
+    </tbody>
+  </table>
+  {% else %}
+  <p class="text-center">You have no assigned projects yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,191 @@
+{% extends 'homeownersbase.html' %}
+
+{% block title %}Add Project - SmartBuild Hub{% endblock %}
+
+{% block homeowner %}
+<div class="container mt-4 mb-5">
+  <h4 class="mb-4">Add a New Project</h4>
+  <form method="post" action="">
+    {% csrf_token %}
+
+    <!-- Project Overview -->
+    <div class="mb-4">
+      <h5 class="mb-3">Project Overview</h5>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Project Name</label>
+          <input type="text" name="project_name" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Project Type</label>
+          <select name="project_type" class="form-select">
+            <option value="residential">Residential</option>
+            <option value="commercial">Commercial</option>
+            <option value="industrial">Industrial</option>
+          </select>
+        </div>
+        <div class="col-md-12">
+          <label class="form-label">Short Description</label>
+          <textarea name="project_description" rows="2" class="form-control"></textarea>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Duration (in days)</label>
+          <input type="number" name="duration" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Location</label>
+          <input type="text" name="location" class="form-control" required>
+        </div>
+      </div>
+    </div>
+
+    <!-- Plot & Building Details -->
+    <div class="mb-4">
+      <h5 class="mb-3">Plot & Building Details</h5>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">Plot Size (e.g., 30x40)</label>
+          <input type="text" name="plot_size" class="form-control">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Type of House</label>
+          <!-- <input type="text" name="house_type" class="form-control"> -->
+           <select name="" id="" class="form-select">
+            <option value="">select House Type</option>
+            {% for h in HOUSE_TYPES %}
+            <option value="{{h.0}}">{{h.1}}</option>
+            {% endfor %}
+           </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Number of Floors</label>
+          <input type="number" name="floors" class="form-control">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Do you want a basement?</label>
+          <select name="basement" class="form-select">
+            <option value="">Select</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Parking Required?</label>
+          <select name="parking" class="form-select">
+            <option value="">Select</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room & Facility Requirements -->
+    <div class="mb-4">
+      <h5 class="mb-3">Room & Facility Requirements</h5>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">Number of Bedrooms</label>
+          <input type="number" name="bedrooms" class="form-control">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Number of Bathrooms</label>
+          <input type="number" name="bathrooms" class="form-control">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Kitchen on Each Floor?</label>
+          <select name="kitchen_each_floor" class="form-select">
+            <option value="">Select</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+        <div class="col-md-12">
+          <label class="form-label">Additional Rooms</label><br>
+          {% for room in optional_rooms %}
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="checkbox" name="additional_rooms" value="{{ room }}">
+              <label class="form-check-label">{{ room }}</label>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Outdoor Areas -->
+    <div class="mb-4">
+      <h5 class="mb-3">Outdoor Areas</h5>
+      <div class="row g-3">
+        {% for area in outdoor_areas %}
+        <div class="form-check col-md-4">
+          <input class="form-check-input" type="checkbox" name="outdoor_areas" value="{{ area }}">
+          <label class="form-check-label">{{ area }}</label>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Material & Style Preferences -->
+    <div class="mb-4">
+      <h5 class="mb-3">Material & Style Preferences</h5>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Preferred Construction Material</label>
+          <input type="text" name="material" class="form-control">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Preferred Construction Style</label>
+          <input type="text" name="style" class="form-control">
+        </div>
+        <div class="col-md-6">
+          <div class="form-check mt-2">
+            <input class="form-check-input" type="checkbox" name="solar_panel">
+            <label class="form-check-label">Include Solar Panel Setup?</label>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-check mt-2">
+            <input class="form-check-input" type="checkbox" name="rainwater_harvesting">
+            <label class="form-check-label">Include Rainwater Harvesting?</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Other Details -->
+    <div class="mb-4">
+      <h5 class="mb-3">Other Details</h5>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Start Date</label>
+          <input type="date" name="start_date" class="form-control">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">End Date</label>
+          <input type="date" name="end_date" class="form-control">
+        </div>
+        <div class="col-md-12">
+          <label class="form-label">Design Reference Link</label>
+          <input type="url" name="reference_link" class="form-control">
+        </div>
+        <div class="col-md-12">
+          <label class="form-label">Special Requirements</label>
+          <textarea name="special_requirements" rows="4" class="form-control"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Budget -->
+    <div class="mb-4">
+      <h5 class="mb-3">Project Budget</h5>
+      <div class="col-md-6">
+        <label class="form-label">Estimated Budget (₹)</label>
+        <input type="number" name="budget" class="form-control" step="0.01" min="0" placeholder="Enter your budget in INR">
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-primary">Submit Project</button>
+  </form>
+</div>
+{% endblock %}

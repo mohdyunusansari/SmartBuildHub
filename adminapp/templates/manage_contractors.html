@@ -1,0 +1,64 @@
+{% extends 'adminbase.html' %}
+{% load static %}
+
+{% block title %}Manage Contractors{% endblock %}
+
+{% block admin %}
+<div class="container-fluid py-4">
+  <h4 class="mb-4">Manage Contractors 👷‍♂️</h4>
+
+  <!-- Search Form -->
+  <form method="get" class="mb-3">
+    <div class="input-group">
+      <input type="text" name="q" class="form-control" placeholder="Search by name or email..." value="{{ request.GET.q }}">
+      <button class="btn btn-danger" type="submit">Search</button>
+    </div>
+  </form>
+
+  <!-- Contractors Table -->
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover shadow-sm bg-white">
+      <thead class="table-danger text-center">
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Join Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody class="text-center align-middle">
+        {% for contractor in contractors %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ contractor.user.get_full_name }}</td>
+          <td>{{ contractor.user.email }}</td>
+          <td>{{ contractor.created_at|date:"M d, Y" }}</td>
+          <td>
+            {% if contractor.is_blocked %}
+              <span class="badge bg-secondary">Blocked</span>
+            {% else %}
+              <span class="badge bg-success">Active</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="{% url 'view_contractor_details' contractor.id %}" class="btn btn-sm btn-info">View</a>
+            {% if contractor.is_blocked %}
+              <a href="{% url 'unblock_contractor' contractor.id %}" class="btn btn-sm btn-success">Unblock</a>
+            {% else %}
+              <a href="{% url 'block_contractor' contractor.id %}" class="btn btn-sm btn-warning">Block</a>
+            {% endif %}
+            <a href="{% url 'delete_contractor' contractor.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" class="text-muted">No contractors found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

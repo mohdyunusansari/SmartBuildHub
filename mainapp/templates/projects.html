@@ -1,0 +1,257 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Projects - SmartBuildHub{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="{% static 'css/splide.min.css' %}">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+
+<section class="projects-section">
+  <div class="container text-center mt-4">
+    <p class="projects-subtitle  text-red" data-aos="fade-up" style="margin-top: 100px;">— EXCELLENCE IN CONSTRUCTION
+    </p>
+    <h2 class="projects-title" data-aos="fade-up" data-aos-delay="100">Our Featured <span
+        style="color: red;">Projects</span> </h2>
+    <p class="projects-description text-white" data-aos="fade-up" data-aos-delay="200">
+      Browse our portfolio of exceptional construction projects spanning commercial, residential, and public sectors.
+      Each project reflects our commitment to quality and innovation.
+    </p>
+    <div class="row projects-counter-boxes mt-5">
+      <div class="col-md-3 col-6 mb-4">
+        <div class="projects-counter-card" data-aos="fade-up" data-aos-delay="100">
+          <h3 class="projects-counter text-red" data-target="250">0</h3>
+          <p>Projects Completed</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 mb-4">
+        <div class="projects-counter-card" data-aos="fade-up" data-aos-delay="200">
+          <h3 class="projects-counter text-red" data-target="30">0</h3>
+          <p>Years Experience</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 mb-4">
+        <div class="projects-counter-card" data-aos="fade-up" data-aos-delay="300">
+          <h3 class="projects-counter text-red" data-target="120">0</h3>
+          <p>Expert Team Members</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 mb-4">
+        <div class="projects-counter-card" data-aos="fade-up" data-aos-delay="400">
+          <h3 class="projects-counter text-red" data-target="98">0</h3>
+          <p>Client Satisfaction</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- slider start -->
+<section class="project-slider">
+  <div id="tajSlider" class="splide">
+    <div class="splide__track">
+      <ul class="splide__list">
+
+        <!-- Slide 1 -->
+        <li class="splide__slide">
+          <div class="slider-wrapper">
+            <div class="slider-bg">
+              <img src="{% static 'img/projects/project1.jpg' %}" alt="Background">
+            </div>
+            <div class="slider-content">
+              <div class="slider-left">
+                <img src="{% static 'img/projects/project1.jpg' %}" alt="Foreground">
+              </div>
+              <div class="slider-right">
+                <h4>Modern Orderd Complex</h4>
+                <p>
+                 Modern Office Complex – designed for productivity, innovation, and a seamless work experience.
+                </p>
+                <a href="#" class="text-warning fw-bold">MORE <span class="ms-1">››</span></a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <!-- Slide 2 -->
+        <li class="splide__slide">
+          <div class="slider-wrapper">
+            <div class="slider-bg">
+              <img src="{% static 'img/projects/project2.jpg' %}" alt="Background">
+            </div>
+            <div class="slider-content">
+              <div class="slider-left">
+                <img src="{% static 'img/projects/project2.jpg' %}" alt="Foreground">
+              </div>
+              <div class="slider-right">
+                <h4>Luxury Rsidential Tower</h4>
+                <p>
+                  Luxury Residential Tower – redefining urban living with elegance, comfort, and breathtaking views.
+                </p>
+                <a href="#" class="text-warning fw-bold">MORE <span class="ms-1">››</span></a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <!-- Slide 3 -->
+
+        <li class="splide__slide">
+          <div class="slider-wrapper">
+            <div class="slider-bg">
+              <img src="{% static 'img/projects/project3.jpg' %}" alt="Background">
+            </div>
+            <div class="slider-content">
+              <div class="slider-left">
+                <img src="{% static 'img/projects/project3.jpg' %}" alt="Foreground">
+              </div>
+              <div class="slider-right">
+                <h4>Sustainable Community Center</h4>
+                <p>
+                  Sustainable Community Center – fostering green living, social connection, and a healthier future together.
+                </p>
+                <a href="#" class="text-warning fw-bold">MORE <span class="ms-1">››</span></a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <!-- Slide 4 -->
+
+        <li class="splide__slide">
+          <div class="slider-wrapper">
+            <div class="slider-bg">
+              <img src="{% static 'img/projects/project4.jpg' %}" alt="Background">
+            </div>
+            <div class="slider-content">
+              <div class="slider-left">
+                <img src="{% static 'img/projects/project4.jpg' %}" alt="Foreground">
+              </div>
+              <div class="slider-right">
+                <h4>Industrial Manufacturing Hub</h4>
+                <p>
+                  Industrial Manufacturing Hub – a powerhouse of innovation, production, and growth driving modern industries.
+                </p>
+                <a href="#" class="text-warning fw-bold">MORE <span class="ms-1">››</span></a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <!-- Slide 5 -->
+
+        <li class="splide__slide">
+          <div class="slider-wrapper">
+            <div class="slider-bg">
+              <img src="{% static 'img/projects/project5.jpg' %}" alt="Background">
+            </div>
+            <div class="slider-content">
+              <div class="slider-left">
+                <img src="{% static 'img/projects/project5.jpg' %}" alt="Foreground">
+              </div>
+              <div class="slider-right">
+                <h4>Waterfront Hotel & Spa</h4>
+                <p>
+                  Waterfront Hotel & Spa – a perfect escape that blends luxury, relaxation, and stunning views by the water.
+                </p>
+                <a href="#" class="text-warning fw-bold">MORE <span class="ms-1">››</span></a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <!-- Slide 6 -->
+
+        <li class="splide__slide">
+          <div class="slider-wrapper">
+            <div class="slider-bg">
+              <img src="{% static 'img/projects/project6.jpg' %}" alt="Background">
+            </div>
+            <div class="slider-content">
+              <div class="slider-left">
+                <img src="{% static 'img/projects/project6.jpg' %}" alt="Foreground">
+              </div>
+              <div class="slider-right">
+                <h4>Urban Mixed-Use Development</h4>
+                <p>
+                  Urban Mixed-Use Development – blending living, working, and leisure in one vibrant space.
+                </p>
+                <a href="#" class="text-warning fw-bold">MORE <span class="ms-1">››</span></a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+
+
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- slider end -->
+
+{% endblock %}
+
+
+{% block extra_js %}
+<!-- AOS Init -->
+<script src="{% static 'js/splide.min.js' %}"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000,
+    once: true,
+    easing: 'ease-in-out'
+  });
+</script>
+
+<!-- Counter Script -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const counters = document.querySelectorAll('.projects-counter');
+    const speed = 200;
+
+    const runCounter = () => {
+      counters.forEach(counter => {
+        const updateCount = () => {
+          const target = +counter.getAttribute('data-target');
+          const count = +counter.innerText;
+          const inc = target / speed;
+
+          if (count < target) {
+            counter.innerText = Math.ceil(count + inc);
+            setTimeout(updateCount, 20);
+          } else {
+            counter.innerText = target + (counter.dataset.target === "98" ? "%" : "+");
+          }
+        };
+        updateCount();
+      });
+    };
+
+    runCounter();
+  });
+</script>
+
+
+<!-- slider start -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    new Splide('#tajSlider', {
+      type: 'loop',
+      autoplay: true,
+      interval: 4000,
+      pauseOnHover: false,
+      arrows: true,
+      pagination: false,
+    }).mount();
+  });
+</script>
+
+
+<!-- slider end -->
+
+{% endblock %}
