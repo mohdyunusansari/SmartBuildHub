@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us - SmartBuildHub{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<section class="contactus-section">
+
+
+  <div class="floating-squares">
+    <div class="square sq1"></div>
+    <div class="square sq2"></div>
+    <div class="square sq3"></div>
+    <div class="square sq4"></div>
+    <div class="square sq5"></div>
+    <div class="square sq6"></div>
+    <div class="square sq7"></div>
+    <div class="square sq8"></div>
+    <div class="square sq9"></div>
+    <div class="square sq10"></div>
+  </div>
+
+
+  <div class="contactus-container mt-4">
+
+    <!-- Left Info with individual animations -->
+    <div class="contactus-info">
+      <h6 data-aos="fade-right" data-aos-delay="100"><i class="fa-solid fa-minus"></i> GET IN TOUCH</h6>
+      <h1 data-aos="fade-right" data-aos-delay="200">Ready to Start Your Project?</h1>
+      <p data-aos="fade-right" data-aos-delay="300">
+        Contact us today to discuss your construction needs...
+      </p>
+
+      <div class="contactus-detail" data-aos="fade-right" data-aos-delay="400">
+        <i class="fa-solid fa-location-dot colorful-icon"></i>
+        <div>
+          <strong>Our Location</strong>
+          <p>123 Construction Ave, Building City, 10001</p>
+        </div>
+      </div>
+
+      <div class="contactus-detail" data-aos="fade-right" data-aos-delay="500">
+        <i class="fa-solid fa-phone colorful-icon"></i>
+        <div>
+          <strong>Call Us</strong>
+          <p>+91731723954</p>
+        </div>
+      </div>
+
+      <div class="contactus-detail" data-aos="fade-right" data-aos-delay="600">
+        <i class="fa-solid fa-envelope colorful-icon"></i>
+        <div>
+          <strong>Email Us</strong>
+          <p>deepanshu10100@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="contactus-socials" data-aos="fade-right" data-aos-delay="700">
+        <a href="#"><i class="fab fa-facebook colorful-icon"></i></a>
+        <a href="#"><i class="fab fa-twitter colorful-icon"></i></a>
+        <a href="#"><i class="fab fa-instagram colorful-icon"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in colorful-icon"></i></a>
+      </div>
+    </div>
+
+    <!-- Right Form (same as before) -->
+    <div class="contactus-formbox">
+      {% if messages %}
+      {% for m in messages %}
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{m}}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+
+      {% endfor %}
+      {% endif %}
+
+      <form method="post">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Name" required data-aos="fade-up" data-aos-delay="100">
+        <input type="text" name="contactno" placeholder="Contact Number" required data-aos="fade-up"
+          data-aos-delay="200">
+        <input type="email" name="email" placeholder="Email" required data-aos="fade-up" data-aos-delay="300">
+        <input type="text" name="subject" placeholder="Subject" required data-aos="fade-up" data-aos-delay="400">
+        <textarea rows="4" name="message" placeholder="Message" data-aos="fade-up" data-aos-delay="500"></textarea>
+        <button type="submit" class="voltage-button" data-aos="fade-up" data-aos-delay="600">Submit Enquiry</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000,
+    once: true
+  });
+</script>
+{% endblock %}

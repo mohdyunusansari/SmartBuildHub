@@ -1,0 +1,42 @@
+{% extends 'homeownersbase.html' %}
+
+{% block title %}Running Projects - SmartBuild Hub{% endblock %}
+
+{% block homeowner %}
+<div class="container mt-4">
+  <h4 class="mb-4">Your Running Projects</h4>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover">
+      <thead class="table-warning">
+        <tr>
+          <th>#</th>
+          <th>Project Name</th>
+          <th>Status</th>
+          <th>Start Date</th>
+          <th>Expected End Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in projects %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ p.name }}</td>
+            <td>
+              {% if p.status == 'running' or p.status == 'ongoing' %}
+                <span class="badge bg-warning text-dark">{{ p.status|capfirst }}</span>
+              {% endif %}
+            </td>
+            <td>{{ p.start_date }}</td>
+            <td>{{ p.end_date }}</td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5" class="text-center text-muted">No running projects found.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

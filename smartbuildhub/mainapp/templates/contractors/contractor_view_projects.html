@@ -1,0 +1,46 @@
+{% extends 'contractorsbase.html' %}
+{% load static %}
+
+{% block title %}My Projects - Contractor | SmartBuild Hub{% endblock %}
+
+{% block contractor %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4">My Assigned Projects</h2>
+
+  {% if projects %}
+    <div class="row">
+      {% for project in projects %}
+        <div class="col-md-6 mb-4">
+          <div class="card shadow p-3">
+            <h4>{{ project.title }}</h4>
+
+            {% if project.description %}
+              <p><strong>Description:</strong> {{ project.description }}</p>
+            {% endif %}
+
+            {% if project.status %}
+              <p><strong>Status:</strong> {{ project.status|title }}</p>
+            {% endif %}
+
+            {% if project.budget %}
+              <p><strong>Budget:</strong> ₹{{ project.budget }}</p>
+            {% endif %}
+
+            {% if project.deadline %}
+              <p><strong>Deadline:</strong> {{ project.deadline }}</p>
+            {% endif %}
+
+            {% if project.homeowner and project.homeowner.user %}
+              <p><strong>Homeowner:</strong> {{ project.homeowner.user.get_full_name }}</p>
+            {% else %}
+              <p><strong>Homeowner:</strong> Not Assigned</p>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-center">You have no assigned projects yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

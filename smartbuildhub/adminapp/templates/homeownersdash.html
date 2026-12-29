@@ -1,0 +1,180 @@
+{% extends 'homeownersbase.html' %}
+{% load static %}
+
+{% block title %}Homeowner Dashboard - SmartBuild Hub{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+<style>
+  .dashboard-card {
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+    height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .dashboard-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .dashboard-icon {
+    font-size: 24px;
+    margin-right: 12px;
+  }
+
+  .count-number {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .text-muted {
+    font-size: 0.9rem;
+  }
+
+  .dashboard-title {
+    font-weight: 600;
+    margin-bottom: 0;
+  }
+
+  #welcomePopup {
+    max-width: 500px;
+    display: none;
+    position: relative;
+    z-index: 999;
+    border-left: 5px solid #28a745;
+    background-color: #e6ffed;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    border-radius: 8px;
+  }
+
+  .wave {
+    display: inline-block;
+    animation: wave-animation 1s ease-in-out 2;
+    transform-origin: 70% 70%;
+    color: #f39c12;
+  }
+
+  @keyframes wave-animation {
+    0% { transform: rotate(0deg); }
+    20% { transform: rotate(15deg); }
+    40% { transform: rotate(-10deg); }
+    60% { transform: rotate(15deg); }
+    80% { transform: rotate(-10deg); }
+    100% { transform: rotate(0deg); }
+  }
+</style>
+{% endblock %}
+
+{% block homeowner %}
+<div class="container mt-4">
+
+  <!-- 👋 Welcome Popup -->
+  <div id="welcomePopup" class="alert" data-aos="zoom-in">
+    <h5 class="mb-1">Welcome, {{ homeowner.user.get_full_name|default:homeowner.user.username }}  <i class="fa-solid fa-hand-paper wave"></i></h5>
+    <p class="mb-0">You're now logged in as a Homeowner.</p>
+  </div>
+
+  <h4 class="mb-4">Homeowner Dashboard</h4>
+  <div class="row g-4">
+
+    <!-- Total Projects -->
+    <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+      <div class="card p-3 dashboard-card border-primary">
+        <div class="d-flex align-items-center mb-2">
+          <i class="fa-solid fa-folder dashboard-icon text-primary"></i>
+          <div>
+            <div class="count-number text-primary" data-target="{{ total_projects }}">0</div>
+            <p class="dashboard-title text-primary">Total Projects</p>
+          </div>
+        </div>
+        <p class="text-muted">All projects created by you</p>
+      </div>
+    </div>
+
+    <!-- Ongoing Projects -->
+    <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+      <div class="card p-3 dashboard-card border-warning">
+        <div class="d-flex align-items-center mb-2">
+          <i class="fa-solid fa-spinner dashboard-icon text-warning"></i>
+          <div>
+            <div class="count-number text-warning" data-target="{{ ongoing_projects }}">0</div>
+            <p class="dashboard-title text-warning">Ongoing Projects</p>
+          </div>
+        </div>
+        <p class="text-muted">Projects under construction or designing</p>
+      </div>
+    </div>
+
+    <!-- Completed Projects -->
+    <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+      <div class="card p-3 dashboard-card border-success">
+        <div class="d-flex align-items-center mb-2">
+          <i class="fa-solid fa-check-circle dashboard-icon text-success"></i>
+          <div>
+            <div class="count-number text-success" data-target="{{ completed_projects }}">0</div>
+            <p class="dashboard-title text-success">Completed Projects</p>
+          </div>
+        </div>
+        <p class="text-muted">Successfully finished projects</p>
+      </div>
+    </div>
+
+    <!-- Pending Approvals -->
+    <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
+      <div class="card p-3 dashboard-card border-danger">
+        <div class="d-flex align-items-center mb-2">
+          <i class="fa-solid fa-circle-exclamation dashboard-icon text-danger"></i>
+          <div>
+            <div class="count-number text-danger" data-target="{{ pending_approvals }}">0</div>
+            <p class="dashboard-title text-danger">Pending Approvals</p>
+          </div>
+        </div>
+        <p class="text-muted">Awaiting your decision</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const counters = document.querySelectorAll('.count-number');
+    counters.forEach(counter => {
+      const updateCount = () => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const increment = target / 40;
+
+        if (count < target) {
+          counter.innerText = Math.ceil(count + increment);
+          setTimeout(updateCount, 30);
+        } else {
+          counter.innerText = target;
+        }
+      };
+      updateCount();
+    });
+
+    const popup = document.getElementById('welcomePopup');
+    if (popup) {
+      popup.style.display = 'block';
+      setTimeout(() => {
+        popup.style.display = 'none';
+      }, 5000);
+    }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,9 @@
+
+.carousel-item img {
+  height: 400px;        /* Fixed height for all carousel images */
+  object-fit: cover;    /* Crops image nicely to fill the box */
+}
+
+.carousel-inner {
+  max-height: 400px;
+}

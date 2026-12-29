@@ -1,0 +1,244 @@
+{% extends 'adminbase.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard - SmartBuild Hub{% endblock %}
+
+{% block admin %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<style>
+  body {
+    background: #f6f9fc;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .dashboard-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #1a202c;
+  }
+
+  .kpi-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    transition: 0.3s;
+  }
+
+  .kpi-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  .icon-circle {
+    font-size: 22px;
+    color: #4a5568;
+    margin-bottom: 8px;
+    line-height: 1;
+  }
+
+  .icon-circle i {
+    background: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    line-height: 1 !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+  }
+
+  .kpi-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2b6cb0;
+    margin-top: 6px;
+  }
+
+  .kpi-label {
+    font-size: 14px;
+    color: #718096;
+    margin-top: 5px;
+  }
+
+  .chart-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  }
+</style>
+
+<div class="container-fluid py-4">
+  <h2 class="dashboard-title">SmartBuild Hub Dashboard</h2>
+  <p class="text-muted mb-4">Monitor and manage your homeowners, contractors, projects, and feedback in one place.</p>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-2 col-6">
+      <div class="kpi-box">
+        <div class="icon-circle"><i class="fas fa-user"></i></div>
+        <div class="kpi-value counter" data-target="152">0</div>
+        <div class="kpi-label">Home Owners</div>
+      </div>
+    </div>
+
+    <div class="col-md-2 col-6">
+      <div class="kpi-box">
+        <div class="icon-circle"><i class="fas fa-hard-hat"></i></div>
+        <div class="kpi-value counter" data-target="47">0</div>
+        <div class="kpi-label">Contractors</div>
+      </div>
+    </div>
+
+    <div class="col-md-2 col-6">
+      <div class="kpi-box">
+        <div class="icon-circle"><i class="fas fa-tasks"></i></div>
+        <div class="kpi-value counter" data-target="23">0</div>
+        <div class="kpi-label">Ongoing Projects</div>
+      </div>
+    </div>
+
+    <div class="col-md-2 col-6">
+      <div class="kpi-box">
+        <div class="icon-circle"><i class="fas fa-check-circle"></i></div>
+        <div class="kpi-value counter" data-target="105">0</div>
+        <div class="kpi-label">Completed Projects</div>
+      </div>
+    </div>
+
+    <div class="col-md-2 col-6">
+      <div class="kpi-box">
+        <div class="icon-circle"><i class="fas fa-tools"></i></div>
+        <div class="kpi-value counter" data-target="36">0</div>
+        <div class="kpi-label">Service Requests</div>
+      </div>
+    </div>
+
+    <div class="col-md-2 col-6">
+      <div class="kpi-box">
+        <div class="icon-circle"><i class="fas fa-comments"></i></div>
+        <div class="kpi-value counter" data-target="18">0</div>
+        <div class="kpi-label">Feedbacks</div>
+      </div>
+    </div>
+
+    <div class="col-md-2 col-6">
+      <div class="kpi-box">
+        <div class="icon-circle"><i class="fas fa-star"></i></div>
+        <div class="kpi-value counter" data-target="4.3">0</div>
+        <div class="kpi-label">Contractor Ratings</div>
+      </div>
+    </div>
+
+    <div class="col-md-2 col-6">
+      <div class="kpi-box">
+        <div class="icon-circle"><i class="fas fa-exclamation-triangle"></i></div>
+        <div class="kpi-value counter" data-target="9">0</div>
+        <div class="kpi-label">Project Issues</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mt-3">
+    <div class="col-md-8">
+      <div class="chart-box">
+        <canvas id="lineChart"></canvas>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="chart-box">
+        <canvas id="donutChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const lineCtx = document.getElementById('lineChart').getContext('2d');
+  const donutCtx = document.getElementById('donutChart').getContext('2d');
+
+  new Chart(lineCtx, {
+    type: 'line',
+    data: {
+      labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+      datasets: [{
+        label: 'Ongoing Projects',
+        data: [5, 7, 10, 8],
+        borderColor: '#3182ce',
+        backgroundColor: 'rgba(49, 130, 206, 0.2)',
+        pointBackgroundColor: '#3182ce',
+        pointBorderColor: '#fff',
+        pointRadius: 5,
+        pointHoverRadius: 7,
+        tension: 0.5,
+        fill: true
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: true, labels: { color: '#2d3748', font: { size: 14 } } }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { color: '#4a5568', font: { size: 12 } },
+          grid: { color: '#e2e8f0' }
+        },
+        x: {
+          ticks: { color: '#4a5568', font: { size: 12 } },
+          grid: { display: false }
+        }
+      }
+    }
+  });
+
+  new Chart(donutCtx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Completed', 'In Progress', 'Delayed'],
+      datasets: [{
+        label: 'Project Status',
+        data: [60, 30, 15],
+        backgroundColor: ['#48bb78', '#4299e1', '#f56565']
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          position: 'right',
+          labels: {
+            boxWidth: 10,
+            font: { size: 12 }
+          }
+        }
+      }
+    }
+  });
+
+  // Counter animation
+  document.querySelectorAll('.counter').forEach(counter => {
+    const target = parseFloat(counter.getAttribute('data-target'));
+    let count = 0;
+    const isDecimal = target % 1 !== 0;
+    const increment = isDecimal ? 0.1 : Math.ceil(target / 60);
+
+    function update() {
+      if (count < target) {
+        count += increment;
+        if (count > target) count = target;
+        counter.innerText = isDecimal ? count.toFixed(1) : count;
+        requestAnimationFrame(update);
+      } else {
+        counter.innerText = isDecimal ? target.toFixed(1) : target;
+      }
+    }
+    update();
+  });
+</script>
+{% endblock %}

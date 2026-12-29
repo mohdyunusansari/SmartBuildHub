@@ -1,0 +1,41 @@
+{% extends 'contractorsbase.html' %}
+{% load static %}
+
+{% block contractor %}
+<div class="container mt-5">
+  <div class="card shadow-lg p-4">
+    <div class="row align-items-center">
+      
+      <!-- Profile Picture -->
+      <div class="col-md-4 text-center mb-3 mb-md-0">
+        <img src="{% if contractor.profile_pic %}{{ contractor.profile_pic.url }}{% else %}{% static 'admin/assets/images/user/avatar-12.jpg' %}{% endif %}"
+             alt="Profile Picture"
+             class="img-fluid rounded-circle shadow"
+             style="width: 180px; height: 180px; object-fit: cover;">
+      </div>
+
+      <!-- Profile Info -->
+      <div class="col-md-6">
+        <h3 class="fw-bold mb-3 text-danger">
+          {% if contractor.user.first_name or contractor.user.last_name %}
+            {{ contractor.user.first_name }} {{ contractor.user.last_name }}
+          {% else %}
+            {{ contractor.user.username }}
+          {% endif %}
+        </h3>
+
+        <p><i class="fa-solid fa-envelope text-primary me-2"></i><strong>Email:</strong> {{ contractor.user.email }}</p>
+        <p><i class="fa-solid fa-phone text-success me-2"></i><strong>Phone:</strong> {{ contractor.phone }}</p>
+        <p><i class="fa-solid fa-location-dot text-warning me-2"></i><strong>Address:</strong> {{ contractor.address }}</p>
+        <p><i class="fa-solid fa-calendar-days text-info me-2"></i><strong>Joined On:</strong> {{ contractor.user.date_joined|date:"F j, Y" }}</p>
+
+        <a href="{% url 'contractor_edit_profile' %}" class="btn btn-danger mt-3 voltage-button">
+          <span class="text">Edit Profile</span>
+          <span class="icon"><i class="fa-solid fa-pen"></i></span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

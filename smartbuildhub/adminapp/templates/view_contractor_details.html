@@ -1,0 +1,57 @@
+{% extends 'adminbase.html' %}
+{% load static %}
+
+{% block title %}Contractor Details{% endblock %}
+
+{% block admin %}
+<div class="container py-4">
+  <div class="card shadow p-4">
+    <div class="row align-items-center">
+
+      <!-- Profile Picture Section -->
+<div class="col-md-4 text-center mb-3 mb-md-0">
+  {% if contractor.profile_pic and contractor.profile_pic.name %}
+    <img src="{{ contractor.profile_pic.url }}"
+         alt="Profile Picture"
+         class="img-fluid rounded-circle shadow"
+         style="width: 180px; height: 180px; object-fit: cover;">
+  {% else %}
+    <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center shadow"
+         style="width: 180px; height: 180px; font-size: 64px; font-weight: bold; text-transform: uppercase;">
+      {% if contractor.user.first_name %}
+        {{ contractor.user.first_name|slice:":1"|upper }}
+      {% else %}
+        {{ contractor.user.username|slice:":1"|upper }}
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+
+
+      <!-- Contractor Info Section -->
+      <div class="col-md-8">
+        <h3 class="mb-3">
+          {% if contractor.user.first_name or contractor.user.last_name %}
+            {{ contractor.user.first_name }} {{ contractor.user.last_name }}
+          {% else %}
+            {{ contractor.user.username }}
+          {% endif %}
+        </h3>
+
+        <p><strong>Email:</strong> {{ contractor.user.email }}</p>
+        <p><strong>Phone:</strong> {{ contractor.phone }}</p>
+        <p><strong>Address:</strong> {{ contractor.address }}</p>
+        <p><strong>Status:</strong> 
+          {% if contractor.is_blocked %}
+            <span class="badge bg-secondary">Blocked</span>
+          {% else %}
+            <span class="badge bg-success">Active</span>
+          {% endif %}
+        </p>
+
+        <a href="{% url 'manage_contractors' %}" class="btn btn-outline-primary mt-3">← Back to Contractor List</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
